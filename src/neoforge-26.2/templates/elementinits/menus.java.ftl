@@ -53,11 +53,11 @@ public class ${JavaModName}Menus {
 		default void sendMenuStateUpdate(Player player, int elementType, String name, Object elementState, boolean needClientUpdate) {
 			getMenuState().put(elementType + ":" + name, elementState);
 			if (player instanceof ServerPlayer serverPlayer) {
-				PacketDistributor.sendToPlayer(serverPlayer, new MenuStateUpdateMessage(elementType, name, elementState));
+				PacketDistributor.sendToPlayer(serverPlayer, new ${package}.network.MenuStateUpdateMessage(elementType, name, elementState));
 			} else if (player.level().isClientSide()) {
 				if (Minecraft.getInstance().gui.screen() instanceof ${JavaModName}Screens.ScreenAccessor accessor && needClientUpdate)
 					accessor.updateMenuState(elementType, name, elementState);
-				ClientPacketDistributor.sendToServer(new MenuStateUpdateMessage(elementType, name, elementState));
+				ClientPacketDistributor.sendToServer(new ${package}.network.MenuStateUpdateMessage(elementType, name, elementState));
 			}
 		}
 

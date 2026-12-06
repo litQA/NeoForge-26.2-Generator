@@ -80,7 +80,7 @@ import ${package}.${JavaModName};
 @EventBusSubscriber
 </#if>
 
-public class ${name}Menu extends AbstractContainerMenu implements ${JavaModName}Menus.MenuAccessor {
+public class ${name}Menu extends AbstractContainerMenu implements ${package}.init.${JavaModName}Menus.MenuAccessor {
 
 	public final Map<String, Object> menuState = new HashMap<>() {
 		@Override public Object put(String key, Object value) {
@@ -105,7 +105,7 @@ public class ${name}Menu extends AbstractContainerMenu implements ${JavaModName}
 	private BlockEntity boundBlockEntity = null;
 
 	public ${name}Menu(int id, Inventory inv, FriendlyByteBuf extraData) {
-		super(${JavaModName}Menus.${REGISTRYNAME}.get(), id);
+		super(${package}.init.${JavaModName}Menus.${REGISTRYNAME}.get(), id);
 
 		this.entity = inv.player;
 		this.world = inv.player.level();
@@ -147,7 +147,7 @@ public class ${name}Menu extends AbstractContainerMenu implements ${JavaModName}
 					boundBlockEntity = this.world.getBlockEntity(pos);
 					if (boundBlockEntity instanceof BaseContainerBlockEntity baseContainerBlockEntity) {
 						<#-- Blocks explicitly bound to this GUI bind without container size check, so misconfigured inventory size fails visibly -->
-						if (this.world.getBlockState(pos).getBlock() instanceof ${JavaModName}Menus.BoundBlock boundBlock && boundBlock.getBoundMenuClass() == ${name}Menu.class) {
+						if (this.world.getBlockState(pos).getBlock() instanceof ${package}.init.${JavaModName}Menus.BoundBlock boundBlock && boundBlock.getBoundMenuClass() == ${name}Menu.class) {
 							this.internal = VanillaContainerWrapper.of(baseContainerBlockEntity);
 							this.bound = true;
 						<#-- Other containers (e.g. vanilla ones or blocks bound to other GUIs) only bind if slots of this GUI fit in the container (forum/124103) -->
@@ -338,7 +338,7 @@ public class ${name}Menu extends AbstractContainerMenu implements ${JavaModName}
 		<#if data.hasSlotEvents()>
 			private void slotChanged(int slotid, int ctype, int meta) {
 				if(this.world != null && this.world.isClientSide()) {
-					ClientPacketDistributor.sendToServer(new ${name}SlotMessage(slotid, x, y, z, ctype, meta));
+					ClientPacketDistributor.sendToServer(new ${package}.network.${name}SlotMessage(slotid, x, y, z, ctype, meta));
 					${name}SlotMessage.handleSlotAction(entity, slotid, ctype, meta, x, y, z);
 				}
 			}

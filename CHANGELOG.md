@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.3-1.0.7.108-beta
+
+### Fixes
+- Fixed 11 bugs.
+- GUI menus and GUI network messages now reference their menu, screen, and packet types by fully qualified name.
+- Menu state updates resolve the packet type without depending on automatic imports.
+
 ## 2026.3-1.0.6.105-beta
 
 ### Fixes

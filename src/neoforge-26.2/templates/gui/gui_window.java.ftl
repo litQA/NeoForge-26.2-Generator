@@ -68,7 +68,7 @@ import net.minecraft.world.level.Level;
 <#assign sliders = data.getComponentsOfType("Slider")>
 
 <@javacompress>
-public class ${name}Screen extends AbstractContainerScreen<${name}Menu> implements ${JavaModName}Screens.ScreenAccessor {
+public class ${name}Screen extends AbstractContainerScreen<${name}Menu> implements ${package}.init.${JavaModName}Screens.ScreenAccessor {
 
 	private final Level world;
 	private final int x, y, z;
@@ -359,7 +359,7 @@ public class ${name}Screen extends AbstractContainerScreen<${name}Menu> implemen
 						if (!menuStateUpdateActive)
 							menu.sendMenuStateUpdate(entity, 2, "${component.getName()}", this.getValue(), false);
 						<#if hasProcedure(component.whenSliderMoves)>
-							ClientPacketDistributor.sendToServer(new ${name}SliderMessage(${slid}, x, y, z, this.getValue()));
+							ClientPacketDistributor.sendToServer(new ${package}.network.${name}SliderMessage(${slid}, x, y, z, this.getValue()));
 							${name}SliderMessage.handleSliderAction(entity, ${slid}, x, y, z, this.getValue());
 						</#if>
 					}
@@ -400,7 +400,7 @@ e -> {
 		int x = ${name}Screen.this.x; <#-- #5582 - x and y provided by buttons are in-GUI, not in-world coordinates -->
 		int y = ${name}Screen.this.y;
 		if (<@procedureOBJToConditionCode component.displayCondition/>) {
-			ClientPacketDistributor.sendToServer(new ${name}ButtonMessage(${btid}, x, y, z));
+			ClientPacketDistributor.sendToServer(new ${package}.network.${name}ButtonMessage(${btid}, x, y, z));
 			${name}ButtonMessage.handleButtonAction(entity, ${btid}, x, y, z);
 		}
 	</#if>
