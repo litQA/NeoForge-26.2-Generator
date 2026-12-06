@@ -206,14 +206,14 @@ public class ${JavaModName}Items {
 	@SubscribeEvent public static void registerCapabilities(RegisterCapabilitiesEvent event) {
 		<#list itemsWithInventory as item>
 			event.registerItem(
-				Capabilities.Item.ITEM,
+				net.neoforged.neoforge.capabilities.Capabilities.Item.ITEM,
 				(stack, access) -> new ${item.getModElement().getName()}InventoryCapability(access),
 				${item.getModElement().getRegistryNameUpper()}.get()
 			);
 		</#list>
 		<#list types.fluids as item>
 			event.registerItem(
-				Capabilities.Fluid.ITEM,
+				net.neoforged.neoforge.capabilities.Capabilities.Fluid.ITEM,
 				(stack, access) -> new BucketResourceHandler(access),
 				${item.getModElement().getRegistryNameUpper()}_BUCKET.get()
 			);

@@ -1,3 +1,3 @@
 <#include "mcitems.ftl">
-if(world.isClientSide() && Minecraft.getInstance().player != null)
-	Minecraft.getInstance().player.displayItemActivation(${mappedMCItemToItemStackCode(input$item, 1)});
+if(world.isClientSide() && net.minecraft.client.Minecraft.getInstance().player != null)
+	net.minecraft.client.Minecraft.getInstance().gameRenderer.displayItemActivation(${mappedMCItemToItemStackCode(input$item, 1)});

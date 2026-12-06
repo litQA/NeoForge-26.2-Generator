@@ -2,7 +2,7 @@
 <#include "mcitems.ftl">
 <#-- @formatter:off -->
 if (world instanceof ILevelExtension _ext) {
-	if (_ext.getCapability(Capabilities.Fluid.BLOCK, ${toBlockPos(input$x,input$y,input$z)}, ${input$direction}) instanceof ResourceHandler<FluidResource> _fluidHandler) {
+	if (_ext.getCapability(net.neoforged.neoforge.capabilities.Capabilities.Fluid.BLOCK, ${toBlockPos(input$x,input$y,input$z)}, ${input$direction}) instanceof ResourceHandler<FluidResource> _fluidHandler) {
 		int _drainAmount = ${opt.toInt(input$amount)};
 		if (_drainAmount > 0) {
 			try (var _tx = Transaction.openRoot()) {

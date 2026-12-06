@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026.3-1.0.3.99-beta
+
+### New Content
+
+- Generated GUI containers and GUI network messages now emit their own import block, so containers compile even when the workspace class path cannot be resolved during code generation.
+- Pushing reaction values map directly to the Minecraft 26.2 push reaction constants.
+
+### Changes
+
+- Command procedures build command source stacks with the nine argument constructor used by Minecraft 26.2.
+- Item removal procedures use the three argument inventory matching call, and swing procedures use the two argument swing call of Minecraft 26.2.
+- Rendered models submit the crumbling overlay argument required by the Minecraft 26.2 submit model signature.
+- Pose transforms use quaternion multiplication instead of the removed rotation helpers.
+
+### Fixes
+
+- Fixed 7 bugs.
+
+- GUI containers and GUI network messages no longer fail to compile because of missing imports.
+- Block elements no longer reference the removed push reaction constant.
+- Command procedures no longer fail to compile against the Minecraft 26.2 command source stack.
+- Item removal and swing procedures no longer fail to compile against the Minecraft 26.2 player API.
+- Living entity, projectile, and block entity renderers no longer fail to compile because of the submit model signature.
+- Sky and projectile rendering no longer reference removed pose stack rotation helpers.
+- Item procedures no longer reference the removed item activation call on the client player.
 ## 2026.3-1.0.2.51-beta
 
 ### New Content

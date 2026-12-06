@@ -35,6 +35,43 @@
 <#assign slotnum = 0>
 
 package ${package}.world.inventory;
+import ${package}.${JavaModName};
+
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Supplier;
+
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemUtil;
+import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
+import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 import ${package}.${JavaModName};
 
@@ -90,7 +127,7 @@ public class ${name}Menu extends AbstractContainerMenu implements ${JavaModName}
 					byte hand = extraData.readByte();
 					ItemStack itemstack = hand == 0 ? this.entity.getMainHandItem() : this.entity.getOffhandItem();
 					this.boundItemMatcher = () -> itemstack == (hand == 0 ? this.entity.getMainHandItem() : this.entity.getOffhandItem());
-					ResourceHandler<ItemResource> cap = itemstack.getCapability(Capabilities.Item.ITEM,
+					ResourceHandler<ItemResource> cap = itemstack.getCapability(net.neoforged.neoforge.capabilities.Capabilities.Item.ITEM,
 						ItemAccess.forPlayerSlot(this.entity, hand == 0 ? this.entity.getInventory().getSelectedSlot() : Inventory.SLOT_OFFHAND));
 					if (cap != null) {
 						this.internal = cap;
@@ -100,7 +137,7 @@ public class ${name}Menu extends AbstractContainerMenu implements ${JavaModName}
 					extraData.readByte(); <#-- drop padding byte -->
 					boundEntity = world.getEntity(extraData.readVarInt());
 					if(boundEntity != null) {
-						ResourceHandler<ItemResource> cap = boundEntity.getCapability(Capabilities.Item.ENTITY);
+						ResourceHandler<ItemResource> cap = boundEntity.getCapability(net.neoforged.neoforge.capabilities.Capabilities.Item.ENTITY);
 						if (cap != null) {
 							this.internal = cap;
 							this.bound = true;
@@ -281,7 +318,7 @@ public class ${name}Menu extends AbstractContainerMenu implements ${JavaModName}
 								if(j == ${component.id}) continue;
 							</#if>
 						</#list>
-						playerIn.drop(ItemUtil.getStack(internal, j), false, Prediction.SERVER_ONLY);
+						playerIn.drop(ItemUtil.getStack(internal, j), false);
 						setItemInSlot(j, ItemResource.EMPTY, 0);
 					}
 				} else {
@@ -291,7 +328,7 @@ public class ${name}Menu extends AbstractContainerMenu implements ${JavaModName}
 								if(i == ${component.id}) continue;
 							</#if>
 						</#list>
-						playerIn.getInventory().placeItemBackInInventory(ItemUtil.getStack(internal, i), Prediction.SERVER_ONLY);
+						playerIn.getInventory().placeItemBackInInventory(ItemUtil.getStack(internal, i), true);
 						setItemInSlot(i, ItemResource.EMPTY, 0);
 					}
 				}

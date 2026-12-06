@@ -87,8 +87,8 @@ public class ${JavaModName}SkyboxRenderer {
 		SkyRenderState state = event.getLevelRenderState().skyRenderState;
 
 		poseStack.pushPose();
-		poseStack.rotateDegrees(Axis.YP, -90.0F);
-		poseStack.rotate(Axis.XP, state.sunAngle);
+		poseStack.mulPose(Axis.YP.rotationDegrees(-90.0F));
+		poseStack.mulPose(Axis.XP.rotationDegrees(state.sunAngle));
 
 		Matrix4fStack modelViewStack = RenderSystem.getModelViewStack();
 		modelViewStack.pushMatrix();
@@ -128,8 +128,8 @@ public class ${JavaModName}SkyboxRenderer {
 		SkyRenderState state = event.getLevelRenderState().skyRenderState;
 
 		poseStack.pushPose();
-		poseStack.rotateDegrees(Axis.YP, -90.0F);
-		poseStack.rotate(Axis.XP, state.moonAngle);
+		poseStack.mulPose(Axis.YP.rotationDegrees(-90.0F));
+		poseStack.mulPose(Axis.XP.rotationDegrees(state.moonAngle));
 
 		Matrix4fStack modelViewStack = RenderSystem.getModelViewStack();
 		modelViewStack.pushMatrix();
