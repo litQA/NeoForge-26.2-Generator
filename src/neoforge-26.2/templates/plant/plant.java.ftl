@@ -125,7 +125,7 @@ public class ${name}Block extends ${getPlantClass(data.plantType)}Block <#if int
 		<#if data.offsetType != "NONE">
 		.offsetType(BlockBehaviour.OffsetType.${data.offsetType})
 		</#if>
-		.pushReaction(PushReaction.POPPED)
+		.pushReaction(PushReaction.DESTROY)
 		);
 
 		<#if data.isWaterloggable()>

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.3-1.0.6.105-beta
+
+### Fixes
+- Fixed 10 bugs.
+- Portal, fluid, and plant blocks no longer emit a push reaction constant that Minecraft 26.2 removed.
+- Hard coded push reactions were mapped to the 26.2 constants, so liquids and plants keep vanilla piston behaviour.
+
 ## 2026.3-1.0.5.102-beta
 
 ### Fixes
