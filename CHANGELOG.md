@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.3-1.0.5.102-beta
+
+### Fixes
+- Fixed 9 bugs.
+- Item capabilities registered for block entities no longer rely on a wrapper constructor that does not exist in Minecraft 26.2.
+- Block entity item capabilities resolve through the worldly container interface, so blocks without item access expose no item capability.
+
 ## 2026.3-1.0.4.101-beta
 
 ### New Content

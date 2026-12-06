@@ -60,7 +60,7 @@ public class ${JavaModName}BlockEntities {
 	<@javacompress>
 	@SubscribeEvent public static void registerCapabilities(RegisterCapabilitiesEvent event) {
 		<#list types.blocks as blockentity>
-			event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK, ${blockentity.getModElement().getRegistryNameUpper()}.get(), WorldlyContainerWrapper::new);
+			event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK, ${blockentity.getModElement().getRegistryNameUpper()}.get(), (blockEntity, side) -> blockEntity instanceof net.minecraft.world.WorldlyContainer container ? new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(container, side) : null);
 			<#if blockentity.hasEnergyStorage>
 			event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Energy.BLOCK, ${blockentity.getModElement().getRegistryNameUpper()}.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 			</#if>
