@@ -34,8 +34,18 @@ tasks.register('validatePlugin') {
             throw new GradleException('Unexpected plugin id: ' + pluginManifest.id)
         }
         def supportedVersions = (pluginManifest.supportedversions ?: []).collect { it.toString() }
-        if (!supportedVersions.contains('202600348716')) {
-            throw new GradleException('supportedversions must cover MCreator 2026.3.48716')
+        supportedVersions.each { value ->
+            if (!value.isLong()) {
+                throw new GradleException('supportedversions entries must be numeric MCreator versions: ' + value)
+            }
+        }
+        // The short version (major) makes every patch release of the same MCreator minor version load the plugin.
+        if (!supportedVersions.contains('2026003')) {
+            throw new GradleException('supportedversions must include the 2026.3 short version 2026003')
+        }
+        // The exact build keeps the plugin loadable from snapshot builds, which ignore the short version.
+        if (!supportedVersions.contains('202600349611')) {
+            throw new GradleException('supportedversions must include the MCreator 2026.3.49611 build')
         }
 
         def requiredDocs = ['LICENSE', 'CHANGELOG.md', 'docs/README.md', 'docs/TEST-SELF-CHECK.md']

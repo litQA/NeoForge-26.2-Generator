@@ -10,7 +10,7 @@ Checks executed before delivery.
 
 ## Metadata
 
-- `plugin.json` declares id `generator-26.2` and supports MCreator 2026.3.48716.
+- `plugin.json` declares id `generator-26.2`, the 2026.3 short version `2026003`, and the exact `202600349611` build.
 - The three generator entry points exist and share `buildfileversion: 26.2.0.95`.
 - The NeoForge flavor imports `datapack-26.2.x`.
 

@@ -1,11 +1,11 @@
 {
   "id": "generator-26.2",
-  "supportedversions": [202600348716],
+  "supportedversions": [2026003, 202600349611],
   "info": {
     "name": "Minecraft 26.2 Generator",
-    "version": "2026.3-1.0.1.49-beta",
+    "version": "2026.3-1.0.2.51-beta",
     "description": "NeoForge/Datapack/Resourcepack generator for Minecraft 26.2",
-    "author": "LitQA",
-    "credits": "Thanks Moegirl Deepseek for assistance. Based on the official Generator-MCreator project."
+    "author": "LitQA, LinLing",
+    "credits": "Special thanks to Lin Ling for her sweet help on this project. Based on the official MCreator project."
   }
 }

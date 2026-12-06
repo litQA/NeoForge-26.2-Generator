@@ -12,7 +12,7 @@ The plugin ships three flavors:
 
 | Component | Version |
 | --- | --- |
-| MCreator | 2026.3.48716 |
+| MCreator | 2026.3.49611 (any 2026.3.x release) |
 | Minecraft | 26.2 |
 | NeoForge | 26.2.0.95 |
 | Plugin build Java | 25 |
@@ -20,6 +20,10 @@ The plugin ships three flavors:
 | Generated workspace Gradle | 9.9.3 |
 | Data pack format | 107.1 |
 | Resource pack format | 88.0 |
+
+`plugin.json` lists the short version `2026003` next to the exact `202600349611` build. MCreator
+accepts a plugin when the short version of the running release or its exact build number is
+listed, so every 2026.3.x patch release loads this plugin.
 
 ## Source layout
 

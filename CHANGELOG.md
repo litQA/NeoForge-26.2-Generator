@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026.3-1.0.2.51-beta
+
+### New Content
+
+- Supported versions list now carries the 2026.3 short version, so every MCreator 2026.3.x patch release loads the plugin without a version mismatch.
+- Plugin metadata follows the current release metadata, including the updated author and credits entries.
+
+### Changes
+
+- README requirement table references MCreator 2026.3.49611 and documents how the supported versions entries map to the running release.
+
 ## 2026.3-1.0.1.49-beta
 
 ### New Content
