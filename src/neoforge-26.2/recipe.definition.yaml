@@ -1,0 +1,55 @@
+templates:
+  - template: recipe/smelting.json.ftl # loaded from datapack generator
+    writer: json
+    name: "@RESROOT/data/@[getNamespace()]/recipe/@[getName()].json"
+    condition:
+      - "recipeType %= Smelting"
+      - "isValidRecipe()"
+  - template: recipe/blasting.json.ftl # loaded from datapack generator
+    writer: json
+    name: "@RESROOT/data/@[getNamespace()]/recipe/@[getName()].json"
+    condition:
+      - "recipeType %= Blasting"
+      - "isValidRecipe()"
+  - template: recipe/campfire_cooking.json.ftl # loaded from datapack generator
+    writer: json
+    name: "@RESROOT/data/@[getNamespace()]/recipe/@[getName()].json"
+    condition:
+      - "recipeType %= Campfire cooking"
+      - "isValidRecipe()"
+  - template: recipe/smoking.json.ftl # loaded from datapack generator
+    writer: json
+    name: "@RESROOT/data/@[getNamespace()]/recipe/@[getName()].json"
+    condition:
+      - "recipeType %= Smoking"
+      - "isValidRecipe()"
+  - template: recipe/crafting.json.ftl # loaded from datapack generator
+    writer: json
+    name: "@RESROOT/data/@[getNamespace()]/recipe/@[getName()].json"
+    condition:
+      - "recipeType %= Crafting"
+      - "isValidRecipe()"
+  - template: recipe/stonecutting.json.ftl # loaded from datapack generator
+    writer: json
+    name: "@RESROOT/data/@[getNamespace()]/recipe/@[getName()].json"
+    condition:
+      - "recipeType %= Stone cutting"
+      - "isValidRecipe()"
+  - template: recipe/smithing.json.ftl # loaded from datapack generator
+    writer: json
+    name: "@RESROOT/data/@[getNamespace()]/recipe/@[getName()].json"
+    condition:
+      - "recipeType %= Smithing"
+      - "isValidRecipe()"
+  # Brewing is not a data-driven recipe type in this Minecraft version, so it is
+  # registered through NeoForge's brewing recipe builder instead.
+  - template: recipe/brewingrecipe.java.ftl
+    name: "@SRCROOT/@BASEPACKAGEPATH/recipe/brewing/@NAMEBrewingRecipe.java"
+    condition: "recipeType %= Brewing"
+
+  - template: recipe/unlocking_advancement.json.ftl # loaded from datapack generator
+    writer: json
+    name: "@MODDATAROOT/advancement/recipes/@registryname.json"
+    condition:
+      - "hasAdvancement()"
+      - "isValidRecipe()"

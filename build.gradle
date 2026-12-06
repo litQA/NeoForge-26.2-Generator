@@ -1,0 +1,261 @@
+import groovy.json.JsonSlurper
+import org.gradle.api.JavaVersion
+
+import java.util.zip.ZipFile
+
+plugins {
+    id 'base'
+}
+
+def pluginManifest = new JsonSlurper().parse(file('plugin.json'))
+def pluginId = pluginManifest.id
+def pluginVersion = pluginManifest.info.version
+version = pluginVersion
+
+def versionMatcher = pluginVersion =~ /^(\d{4}\.\d+)-(\d+)\.(\d+)\.(\d+)\.(\d+)(-beta)?$/
+if (!versionMatcher.matches()) {
+    throw new GradleException("Invalid plugin version: ${pluginVersion}")
+}
+
+def zipFileName = "${pluginId}.zip"
+def archiveFile = layout.buildDirectory.file("dist/${zipFileName}")
+
+def generatorFlavors = ['datapack-26.2.x', 'neoforge-26.2', 'resourcepack-26.2.x']
+
+tasks.register('validatePlugin') {
+    group = 'verification'
+    description = 'Validates generator metadata, Minecraft 26.2 constraints, and delivery layout.'
+
+    doLast {
+        if (JavaVersion.current() != JavaVersion.VERSION_25) {
+            throw new GradleException("MCreator 2026.3 generator builds require JDK 25; current JDK is ${JavaVersion.current()}")
+        }
+        if (pluginManifest.id != 'generator-26.2') {
+            throw new GradleException('Unexpected plugin id: ' + pluginManifest.id)
+        }
+        def supportedVersions = (pluginManifest.supportedversions ?: []).collect { it.toString() }
+        if (!supportedVersions.contains('202600348716')) {
+            throw new GradleException('supportedversions must cover MCreator 2026.3.48716')
+        }
+
+        def requiredDocs = ['LICENSE', 'CHANGELOG.md', 'docs/README.md', 'docs/TEST-SELF-CHECK.md']
+        requiredDocs.each { doc ->
+            if (!file(doc).isFile()) {
+                throw new GradleException("Missing delivery document: ${doc}")
+            }
+        }
+        ['README.md', 'MIGRATION-REPORT.md', 'TEST-SELF-CHECK.md'].each { stray ->
+            if (file(stray).exists()) {
+                throw new GradleException("Delivery document must be under docs/: ${stray}")
+            }
+        }
+        if (!file('docs/MIGRATION-REPORT.md').exists()) {
+            logger.lifecycle('Migration report is tracked outside the plugin branch.')
+        }
+
+        // Validate the subset of YAML that the 2026.3 base-type loader interprets.
+        // A list item may be a plain base-type name or a mapping with a `type` key.
+        fileTree('src/neoforge-26.2') {
+            include '*.definition.yaml'
+        }.each { definitionFile ->
+            def lines = definitionFile.readLines('UTF-8')
+            def baseTypesLine = lines.findIndexOf { it.trim() == 'base_types:' }
+            if (baseTypesLine < 0) {
+                return
+            }
+
+            int index = baseTypesLine + 1
+            int itemNumber = 0
+            while (index < lines.size()) {
+                def line = lines[index]
+                if (line.trim().isEmpty()) {
+                    index++
+                    continue
+                }
+                if (!line.startsWith('  ')) {
+                    break
+                }
+                if (!line.trim().startsWith('- ')) {
+                    index++
+                    continue
+                }
+
+                itemNumber++
+                def itemText = line.trim().substring(2).trim()
+                def isMappingEntry = itemText.contains(':')
+                if (isMappingEntry && !itemText.startsWith('type:')) {
+                    throw new GradleException(
+                            "base_types item ${itemNumber} in ${definitionFile.name} must declare type when using a mapping")
+                }
+
+                index++
+                while (index < lines.size()) {
+                    def continuation = lines[index]
+                    if (continuation.trim().isEmpty()) {
+                        index++
+                        continue
+                    }
+                    if (!continuation.startsWith('    ')) {
+                        break
+                    }
+                    if (!isMappingEntry) {
+                        throw new GradleException(
+                                "base_types item ${itemNumber} in ${definitionFile.name} is a mapping without a type key")
+                    }
+                    index++
+                }
+            }
+        }
+
+        generatorFlavors.each { dir ->
+            if (!file("src/${dir}/generator.yaml").isFile()) {
+                throw new GradleException("Missing generator entry point: src/${dir}/generator.yaml")
+            }
+        }
+
+        def neoGenerator = file('src/neoforge-26.2/generator.yaml').getText('UTF-8')
+        if (!neoGenerator.contains('buildfileversion: 26.2.0.95')) {
+            throw new GradleException('NeoForge generator must target 26.2.0.95')
+        }
+        if (!(neoGenerator =~ /(?m)^import:\s*\r?\n\s*-\s*datapack-26\.2\.x\s*$/).find()) {
+            throw new GradleException('NeoForge generator must import datapack-26.2.x')
+        }
+
+        def neoWorkspaceSettings = file('src/neoforge-26.2/workspacebase/settings.gradle').getText('UTF-8')
+        if (!neoWorkspaceSettings.contains("?: 'auto'") || !neoWorkspaceSettings.contains('PREFER_SETTINGS')) {
+            throw new GradleException('NeoForge workspace must default to auto mirrors with settings-level repositories')
+        }
+        ['network-profile.properties', "requestMethod = 'GET'", 'Unknown network profile',
+         'profileSource', 'NeoForgedCDN'].each { marker ->
+            if (!neoWorkspaceSettings.contains(marker)) {
+                throw new GradleException("NeoForge network selection is missing required behavior: ${marker}")
+            }
+        }
+
+        def workspaceBuild = file('src/neoforge-26.2/workspacebase/build.gradle').getText('UTF-8')
+        if (!workspaceBuild.contains('JavaLanguageVersion.of(25)')) {
+            throw new GradleException('NeoForge workspace must compile generated mods with Java 25')
+        }
+
+        ['datapack-26.2.x', 'resourcepack-26.2.x'].each { dir ->
+            if (!file("src/${dir}/generator.yaml").getText('UTF-8').contains('buildfileversion: 26.2.0.95')) {
+                throw new GradleException("${dir} must target buildfileversion 26.2.0.95")
+            }
+        }
+
+        def dataPackMeta = file('src/datapack-26.2.x/templates/pack.mcmeta.ftl').getText('UTF-8')
+        if (!(dataPackMeta =~ /"min_format"\s*:\s*107\.1/).find() || !(dataPackMeta =~ /"max_format"\s*:\s*107\.1/).find()) {
+            throw new GradleException('Data pack format must be 107.1')
+        }
+
+        def resourcePackMeta = file('src/resourcepack-26.2.x/templates/pack.mcmeta.ftl').getText('UTF-8')
+        if (!(resourcePackMeta =~ /"min_format"\s*:\s*88\.0/).find() || !(resourcePackMeta =~ /"max_format"\s*:\s*88\.0/).find()) {
+            throw new GradleException('Resource pack format must be 88.0')
+        }
+
+        def wrapperProperties = file('src/neoforge-26.2/workspacebase/gradle/wrapper/gradle-wrapper.properties').getText('UTF-8')
+        if (!wrapperProperties.contains('gradle-9.9.3-bin.zip')) {
+            throw new GradleException('NeoForge workspace must use Gradle 9.9.3')
+        }
+        if (!wrapperProperties.contains('validateDistributionUrl=true')) {
+            throw new GradleException('Gradle wrapper must keep distribution URL validation enabled')
+        }
+
+        def oldReferences = []
+        def obsoleteTypeLookups = []
+        def absolutePaths = []
+        fileTree('src') {
+            include '**/*.yaml', '**/*.yml', '**/*.ftl', '**/*.json', '**/*.gradle', '**/*.properties', '**/*.java'
+            exclude '**/build/**', '**/.gradle/**'
+        }.each { candidate ->
+            def text = candidate.getText('UTF-8')
+            if (text.contains('26.3')) {
+                oldReferences << candidate.absolutePath
+            }
+            if (text.contains('types["')) {
+                obsoleteTypeLookups << candidate.absolutePath
+            }
+            if (text ==~ /(?s).*[A-Za-z]:\\\\?(?:QA|Users)\\\\.*/) {
+                absolutePaths << candidate.absolutePath
+            }
+        }
+        if (!oldReferences.isEmpty()) {
+            throw new GradleException('Stale 26.3 references remain: ' + oldReferences.join(', '))
+        }
+        if (!obsoleteTypeLookups.isEmpty()) {
+            throw new GradleException('Obsolete types[] lookups remain: ' + obsoleteTypeLookups.join(', '))
+        }
+        if (!absolutePaths.isEmpty()) {
+            throw new GradleException('Host absolute paths remain: ' + absolutePaths.join(', '))
+        }
+    }
+}
+
+tasks.register('pluginZip', Zip) {
+    group = 'build'
+    description = 'Builds the installable MCreator generator plugin archive.'
+    dependsOn tasks.named('validatePlugin')
+    archiveFileName = zipFileName
+    destinationDirectory = layout.buildDirectory.dir('dist')
+
+    from(projectDir) {
+        include 'plugin.json'
+        include 'LICENSE'
+        include 'apis/**'
+    }
+
+    from('src') {
+        generatorFlavors.each { dir ->
+            include "${dir}/**"
+        }
+        exclude '**/.gradle/**'
+        exclude '**/build/**'
+        exclude '**/*.log'
+    }
+}
+
+tasks.register('verifyPluginZip') {
+    group = 'verification'
+    description = 'Verifies that the plugin archive contains plugin resources only.'
+    dependsOn tasks.named('pluginZip')
+
+    doLast {
+        def archive = archiveFile.get().asFile
+        if (!archive.isFile()) {
+            throw new GradleException("Missing plugin archive: ${archive}")
+        }
+
+        def entryNames = []
+        new ZipFile(archive).withCloseable { zip ->
+            def entries = zip.entries()
+            while (entries.hasMoreElements()) {
+                entryNames.add(entries.nextElement().name)
+            }
+        }
+
+        def requiredEntries = ['plugin.json', 'LICENSE']
+        generatorFlavors.each { dir ->
+            requiredEntries.add(dir + '/generator.yaml')
+        }
+        requiredEntries.each { entry ->
+            if (!entryNames.contains(entry)) {
+                throw new GradleException("Plugin archive is missing required entry: ${entry}")
+            }
+        }
+
+        def forbiddenEntries = entryNames.findAll {
+            it == 'CHANGELOG.md' || it.startsWith('docs/') || it.startsWith('src/') || it.startsWith('build/')
+        }
+        if (!forbiddenEntries.isEmpty()) {
+            throw new GradleException('Plugin archive contains delivery-only entries: ' + forbiddenEntries.join(', '))
+        }
+    }
+}
+
+tasks.named('assemble') {
+    dependsOn tasks.named('pluginZip')
+}
+
+tasks.named('build') {
+    dependsOn tasks.named('verifyPluginZip')
+}
