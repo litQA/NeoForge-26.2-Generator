@@ -20,7 +20,7 @@ private static String executeCommandGetResult(Entity entity, String command) {
 		};
 		entity.level().getServer().getCommands().performPrefixedCommand(new CommandSourceStack(
 				dataConsumer, entity.position(), entity.getRotationVector(),
-				entity.level() instanceof ServerLevel ? (ServerLevel) entity.level() : null, LevelBasedPermissionSet.OWNER,
+				entity.level() instanceof ServerLevel ? (ServerLevel) entity.level() : null, LevelBasedPermissionSet.OWNER, "", Component.literal(""),
 				entity.level().getServer(), entity
 		), command);
 	}

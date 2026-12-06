@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026.3-1.0.3.99-beta
+## 2026.3-1.0.4.101-beta
 
 ### New Content
 
@@ -16,7 +16,7 @@
 
 ### Fixes
 
-- Fixed 7 bugs.
+- Fixed 8 bugs.
 
 - GUI containers and GUI network messages no longer fail to compile because of missing imports.
 - Block elements no longer reference the removed push reaction constant.
@@ -25,6 +25,7 @@
 - Living entity, projectile, and block entity renderers no longer fail to compile because of the submit model signature.
 - Sky and projectile rendering no longer reference removed pose stack rotation helpers.
 - Item procedures no longer reference the removed item activation call on the client player.
+- Command result procedures no longer fail to compile because of the command source stack argument count.
 ## 2026.3-1.0.2.51-beta
 
 ### New Content

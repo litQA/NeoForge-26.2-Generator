@@ -19,7 +19,7 @@ private static String executeCommandGetResult(LevelAccessor world, Vec3 pos, Str
 			}
 		};
 		level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(dataConsumer, pos, Vec2.ZERO, level,
-				LevelBasedPermissionSet.OWNER, Component.literal(""), level.getServer()), command);
+				LevelBasedPermissionSet.OWNER, "", Component.literal(""), level.getServer()), command);
 	}
 	return result.toString();
 }
