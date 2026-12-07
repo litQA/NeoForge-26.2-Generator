@@ -2,7 +2,7 @@
 {
   "type": "minecraft:alter_ground",
   "provider": {
-    "type": "minecraft:rule_based",
+    "type": "minecraft:rule_based_state_provider",
     "rules": [
       {
         "if_true": {

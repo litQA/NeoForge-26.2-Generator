@@ -1,12 +1,14 @@
 <#function mappedBlockToBlockStateProvider mappedBlock>
-    <#if mappedBlock?trim?starts_with("/*@BlockStateProvider*/")>
+    <#-- State providers are serialized as {"type": ..., "state"/"entries": ...} in this version. -->
+    <#-- Block states use the flattened form {"Name": ..., "Properties": {...}}. -->
+    <#if mappedBlock?trim?starts_with("/*@BlockStateProvider*/")> <#-- Already a full state provider -->
         <#return mappedBlock?replace("/*@BlockStateProvider*/", "")>
-    <#elseif mappedBlock?trim?starts_with("{")> <#-- Blockstate objects can be used directly instead of simple state providers -->
-        <#return mappedBlock>
-    <#elseif mappedBlock?trim?starts_with('"')> <#-- Direct ID references for default blockstates must be wrapped in a blockstate object -->
-        <#return '{"id": ' + mappedBlock + '}'>
-    <#else> <#-- Unquoted registry name, add quotes -->
-        <#return '{"id": "' + mappedBlock + '"}'>
+    <#elseif mappedBlock?trim?starts_with("{")> <#-- Block state object, wrap it into a plain state provider -->
+        <#return '{"type": "minecraft:simple_state_provider", "state": ' + (mappedBlock?trim?replace('"id"', '"Name"')?replace('"properties"', '"Properties"')) + '}'>
+    <#elseif mappedBlock?trim?starts_with('"')> <#-- Quoted registry name of the default block state -->
+        <#return '{"type": "minecraft:simple_state_provider", "state": {"Name": ' + mappedBlock?trim + '}}'>
+    <#else> <#-- Unquoted registry name of the default block state -->
+        <#return '{"type": "minecraft:simple_state_provider", "state": {"Name": "' + mappedBlock?trim + '"}}'>
     </#if>
 </#function>
 

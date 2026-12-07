@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026.3-1.0.9.125-beta
+
+### New Content
+- Block state providers are emitted in the serialization format that Minecraft 26.2 expects for world generation.
+
+### Changes
+- Placement offset modifiers use `random_offset` with `xz_spread` and `y_spread` instead of the removed `offset` modifier.
+- Block state selectors serialize block states with the `Name` and `Properties` fields.
+- Weighted, randomized integer and rule based state providers use the `weighted_state_provider`, `randomized_int_state_provider` and `rule_based_state_provider` identifiers.
+
+### Fixes
+- Fixed 7 bugs.
+- Inline features inside selectors and patch features carry the `config` section, so generated configured features load again.
+- Plant world generation features store their settings under the `config` key.
+- Weighted random selectors no longer emit an empty placement list.
+- Spring features serialize their fluid block state with the `Name` field.
+
 ## 2026.3-1.0.8.111-beta
 
 ### Fixes

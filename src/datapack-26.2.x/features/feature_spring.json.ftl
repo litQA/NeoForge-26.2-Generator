@@ -1,5 +1,8 @@
 "state": {
-  "id": "${generator.map(field$state, "fluids", 1)}"
+  "Name": "${generator.map(field$state, "fluids", 1)}",
+  "Properties": {
+    "falling": "true"
+  }
 },
 "valid_blocks": ${input$valid_blocks}
 <#if field$requires_block_below == "FALSE">, "requires_block_below": false</#if>

@@ -1,5 +1,5 @@
 /*@BlockStateProvider*/{
-  "type": "minecraft:weighted",
+  "type": "minecraft:weighted_state_provider",
   "entries": [
     <#list input_list$entry as entry>
     {

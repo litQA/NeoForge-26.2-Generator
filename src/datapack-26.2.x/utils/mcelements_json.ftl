@@ -9,8 +9,8 @@
 <#function toConfiguredFeature featureType featureConfig>
 	<#if featureType == "configured_feature_reference"> <#-- No processing needed -->
 		<#return featureConfig>
-	<#else> <#-- Convert into an inlined configured feature object -->
-		<#return '{"type": "' + generator.map(featureType, "features")?replace("@modid",modid) + '"' + (featureConfig?has_content)?then(",", "") + featureConfig + '}'>
+	<#else> <#-- Convert into an inlined configured feature object, settings always live under config -->
+		<#return '{"type": "' + generator.map(featureType, "features")?replace("@modid",modid) + '", "config": {' + (featureConfig?replace("\n", "\n  ")) + '}}'>
 	</#if>
 </#function>
 
@@ -20,23 +20,17 @@
   "count": ${tries}
 },
 {
-  "type": "minecraft:offset",
-  "x": {
+  "type": "minecraft:random_offset",
+  "xz_spread": {
     "type": "minecraft:trapezoid",
     "plateau": 0,
     "min": -${xzSpread},
     "max": ${xzSpread}
   },
-  "y": {
+  "y_spread": {
     "type": "minecraft:trapezoid",
     "plateau": 0,
     "min": -${ySpread},
     "max": ${ySpread}
-  },
-  "z": {
-    "type": "minecraft:trapezoid",
-    "plateau": 0,
-    "min": -${xzSpread},
-    "max": ${xzSpread}
   }
 }'></#function>

@@ -4,8 +4,10 @@
   {
     "feature": {
       "type": "minecraft:simple_block",
-      "to_place": ${mappedBlockToBlockStateProvider(input$block)}
-      <#if (field$schedule_tick!"FALSE") == "TRUE">, "schedule_tick": true</#if>
+      "config": {
+        "to_place": ${mappedBlockToBlockStateProvider(input$block)}
+        <#if (field$schedule_tick!"FALSE") == "TRUE">, "schedule_tick": true</#if>
+      }
     },
     "placement": [
       ${patchFeaturePlacement(field$tries, field$xzSpread, field$ySpread)}

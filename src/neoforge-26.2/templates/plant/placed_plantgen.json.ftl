@@ -47,24 +47,18 @@
       "count": ${data.patchSize}
     },
     {
-      "type": "minecraft:offset",
-      "x": {
+      "type": "minecraft:random_offset",
+      "xz_spread": {
         "type": "minecraft:trapezoid",
         "plateau": 0,
         "min": -7,
         "max": 7
       },
-      "y": {
+      "y_spread": {
         "type": "minecraft:trapezoid",
         "plateau": 0,
         "min": -3,
         "max": 3
-      },
-      "z": {
-        "type": "minecraft:trapezoid",
-        "plateau": 0,
-        "min": -7,
-        "max": 7
       }
     },
     {

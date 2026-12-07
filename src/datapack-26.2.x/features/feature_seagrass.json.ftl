@@ -4,10 +4,12 @@
     "data": {
       "feature": {
         "type": "minecraft:simple_block",
-        "to_place": {
-          "id": "minecraft:tall_seagrass",
-          "properties": {
-            "half": "lower"
+        "config": {
+          "to_place": {
+            "id": "minecraft:tall_seagrass",
+            "properties": {
+              "half": "lower"
+            }
           }
         }
       },
@@ -28,11 +30,17 @@
     "data": {
       "feature": {
         "type": "minecraft:simple_block",
-        "to_place": {
-          "id": "minecraft:seagrass"
+        "config": {
+          "to_place": {
+            "id": "minecraft:seagrass"
+          }
         }
       },
-      "placement": []
+      "placement": [
+        {
+          "type": "minecraft:biome"
+        }
+      ]
     },
     "weight": ${100 - probability}
   }

@@ -2,7 +2,7 @@
 <#macro belowTrunkProvider forceDirt dirtProvider>
 <#if forceDirt == "FALSE">
 {
-  "type": "minecraft:rule_based",
+  "type": "minecraft:rule_based_state_provider",
   "rules": [
     {
       "if_true": {
