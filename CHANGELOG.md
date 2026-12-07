@@ -1,10 +1,10 @@
 # Changelog
 
-## 2026.3-1.0.8.110-beta
+## 2026.3-1.0.8.111-beta
 
 ### Fixes
 - Fixed 1 bug.
-- Configured features now store their settings under the config key required by Minecraft 26.2 world generation.
+- Configured features, including biome tree features, now store their settings under the config key required by Minecraft 26.2 world generation.
 
 ## 2026.3-1.0.7.108-beta
 

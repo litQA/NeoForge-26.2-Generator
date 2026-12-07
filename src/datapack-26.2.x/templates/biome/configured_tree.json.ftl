@@ -44,72 +44,74 @@
 
 {
   "type": "minecraft:tree",
-  "ignore_vines": true,
-  "minimum_size": {
-    "type": "minecraft:two_layers_feature_size",
-    "limit": ${minimum_size[0]},
-    "lower_size": ${minimum_size[1]},
-    "upper_size": ${minimum_size[2]}
-  },
-  "below_trunk_provider": <@belowTrunkProvider "FALSE" mappedBlockToBlockStateProvider(mappedMCItemToRegistryName(data.undergroundBlock))/>,
-  "trunk_provider": {
-    <#if ct>
-        "id": "${mappedMCItemToRegistryName(data.treeStem)}"
-    <#else>
-        "id": "${default_log}",
-        "properties": {
-          "axis": "y"
+  "config": {
+    "ignore_vines": true,
+    "minimum_size": {
+      "type": "minecraft:two_layers_feature_size",
+      "limit": ${minimum_size[0]},
+      "lower_size": ${minimum_size[1]},
+      "upper_size": ${minimum_size[2]}
+    },
+    "below_trunk_provider": <@belowTrunkProvider "FALSE" mappedBlockToBlockStateProvider(mappedMCItemToRegistryName(data.undergroundBlock))/>,
+    "trunk_provider": {
+      <#if ct>
+          "id": "${mappedMCItemToRegistryName(data.treeStem)}"
+      <#else>
+          "id": "${default_log}",
+          "properties": {
+            "axis": "y"
+          }
+      </#if>
+    },
+    "foliage_provider": {
+      <#if ct>
+          "id": "${mappedMCItemToRegistryName(data.treeBranch)}"
+      <#else>
+          "id": "${default_leaves}",
+          "properties": {
+            "distance": "7",
+            "persistent": "false",
+            "waterlogged": "false"
+          }
+      </#if>
+    },
+    "trunk_placer": {
+      "type": "${trunk_placer[0]}",
+      "base_height": ${trunk_placer[1]},
+      "height_rand_a": ${trunk_placer[2]},
+      "height_rand_b": ${trunk_placer[3]}
+    },
+    "foliage_placer": {
+      "type": "${foliage_placer[0]}",
+      "radius": ${foliage_placer[1]},
+      "offset": ${foliage_placer[2]}
+      <#if foliage_placer?size == 4>,
+        "height": ${foliage_placer[3]}
+      <#elseif foliage_placer?size == 5>,
+        "crown_height": {
+          "type": "uniform",
+          "min_inclusive": ${foliage_placer[3]},
+          "max_inclusive": ${foliage_placer[4]}
         }
-    </#if>
-  },
-  "foliage_provider": {
-    <#if ct>
-        "id": "${mappedMCItemToRegistryName(data.treeBranch)}"
-    <#else>
-        "id": "${default_leaves}",
-        "properties": {
-          "distance": "7",
-          "persistent": "false",
-          "waterlogged": "false"
+      </#if>
+    },
+    "decorators": [
+    <#if data.hasVines() || data.hasFruits()>
+      <#if data.hasFruits()>
+        {
+          "type": "${modid}:${registryname}_tree_fruit_decorator"
+        }<#if data.hasVines()>,</#if>
+      </#if>
+      <#if data.hasVines()>
+        {
+          "type": "${modid}:${registryname}_tree_trunk_decorator"
+        },
+        {
+          "type": "${modid}:${registryname}_tree_leave_decorator"
         }
+      </#if>
     </#if>
-  },
-  "trunk_placer": {
-    "type": "${trunk_placer[0]}",
-    "base_height": ${trunk_placer[1]},
-    "height_rand_a": ${trunk_placer[2]},
-    "height_rand_b": ${trunk_placer[3]}
-  },
-  "foliage_placer": {
-    "type": "${foliage_placer[0]}",
-    "radius": ${foliage_placer[1]},
-    "offset": ${foliage_placer[2]}
-    <#if foliage_placer?size == 4>,
-      "height": ${foliage_placer[3]}
-    <#elseif foliage_placer?size == 5>,
-      "crown_height": {
-        "type": "uniform",
-        "min_inclusive": ${foliage_placer[3]},
-        "max_inclusive": ${foliage_placer[4]}
-      }
-    </#if>
-  },
-  "decorators": [
-  <#if data.hasVines() || data.hasFruits()>
-    <#if data.hasFruits()>
-      {
-        "type": "${modid}:${registryname}_tree_fruit_decorator"
-      }<#if data.hasVines()>,</#if>
-    </#if>
-    <#if data.hasVines()>
-      {
-        "type": "${modid}:${registryname}_tree_trunk_decorator"
-      },
-      {
-        "type": "${modid}:${registryname}_tree_leave_decorator"
-      }
-    </#if>
-  </#if>
-  ]
+    ]
+  }
 }
 <#-- @formatter:on -->
