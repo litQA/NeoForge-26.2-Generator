@@ -1,9 +1,18 @@
 {
-  <#if data.hasGenerationConditions()> <#-- If we have generation conditions, we wrap the original feature with our custom feature -->
+  <#if data.hasGenerationConditions()> <#-- The generated feature applies the generation conditions, so the configured feature is nested inside its config -->
   "type": "${modid}:${registryname}",
-  "feature": {
+  "config": {
+    "feature": {
+      "type": "${generator.map(featuretype, "features")?replace("@modid",modid)}",
+      "config": {
+        ${configurationcode}
+      }
+    }
+  }
+  <#else>
+  "type": "${generator.map(featuretype, "features")?replace("@modid",modid)}",
+  "config": {
+    ${configurationcode}
+  }
   </#if>
-  "type": "${generator.map(featuretype, "features")?replace("@modid",modid)}"<#if configurationcode?has_content>,</#if>
-  ${configurationcode}
-  <#if data.hasGenerationConditions()>}</#if>
 }

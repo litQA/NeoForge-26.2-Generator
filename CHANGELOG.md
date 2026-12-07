@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.3-1.0.8.109-beta
+
+### Fixes
+- Fixed 1 bug.
+- Configured features now store their settings under the config key required by Minecraft 26.2 world generation.
+
 ## 2026.3-1.0.7.108-beta
 
 ### Fixes
